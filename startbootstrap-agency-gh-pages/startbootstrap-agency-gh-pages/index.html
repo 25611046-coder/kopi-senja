@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Kopi Senja — Kehangatan di Setiap Seduhan</title>
+
+    <!-- Google Fonts: Playfair Display (Elegan) & Poppins (Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap 5 CSS (atau gunakan css/styles.css bawaan Agency) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Custom Aesthetic CSS untuk Identitas Kopi Senja -->
+    <style>
+      :root {
+        --kopi-dark: #2c1a11;
+        --kopi-medium: #4a2c1d;
+        --kopi-accent: #c68b59;
+        --kopi-accent-hover: #a86f3e;
+        --kopi-cream: #f9f5f0;
+        --kopi-white: #ffffff;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--kopi-cream);
+        color: #332722;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* Navbar */
+      #mainNav {
+        background-color: rgba(44, 26, 17, 0.92);
+        backdrop-filter: blur(10px);
+        padding: 15px 0;
+        transition: all 0.3s ease;
+      }
+      #mainNav .navbar-brand {
+        color: var(--kopi-accent);
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      #mainNav .nav-link {
+        color: rgba(255, 255, 255, 0.88);
+        font-weight: 500;
+        font-size: 0.95rem;
+        margin: 0 8px;
+        transition: color 0.3s;
+      }
+      #mainNav .nav-link:hover {
+        color: var(--kopi-accent);
+      }
+      .dropdown-menu {
+        background-color: var(--kopi-dark);
+        border: 1px solid rgba(198, 139, 89, 0.3);
+      }
+      .dropdown-item {
+        color: #f9f5f0;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      .dropdown-item:hover {
+        background-color: var(--kopi-accent);
+        color: var(--kopi-dark);
+        font-weight: 500;
+      }
+
+      /* Jumbotron / Hero Section */
+      header.masthead {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        background:
+          linear-gradient(rgba(28, 16, 10, 0.65), rgba(28, 16, 10, 0.78)),
+          url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+        padding-top: 80px;
+      }
+      .masthead-subheading {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--kopi-accent);
+        margin-bottom: 1rem;
+      }
+      .masthead-heading {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Button Custom */
+      .btn-kopi {
+        background-color: var(--kopi-accent);
+        color: var(--kopi-dark);
+        font-weight: 600;
+        padding: 12px 32px;
+        border-radius: 50px;
+        border: none;
+        transition: all 0.3s ease;
+      }
+      .btn-kopi:hover {
+        background-color: var(--kopi-accent-hover);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(198, 139, 89, 0.35);
+      }
+
+      /* Section Padding & Titles */
+      .page-section {
+        padding: 85px 0;
+      }
+      .section-heading {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--kopi-dark);
+        margin-bottom: 0.75rem;
+      }
+      .section-subheading {
+        color: #7a675d;
+        font-size: 1rem;
+        margin-bottom: 3rem;
+      }
+      .divider {
+        width: 60px;
+        height: 3px;
+        background-color: var(--kopi-accent);
+        margin: 0 auto 1.2rem;
+        border-radius: 2px;
+      }
+
+      /* Cards & Menu */
+      .menu-card,
+      .package-card,
+      .form-card {
+        background: var(--kopi-white);
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(44, 26, 17, 0.06);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .menu-card:hover,
+      .package-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(44, 26, 17, 0.12);
+      }
+      .menu-card img {
+        height: 220px;
+        object-fit: cover;
+      }
+      .price-badge {
+        color: var(--kopi-accent-hover);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* Form Styling */
+      .form-control,
+      .form-select {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 1px solid #dfd3c8;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--kopi-accent);
+        box-shadow: 0 0 0 0.25rem rgba(198, 139, 89, 0.2);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--kopi-dark);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 60px 0 30px;
+      }
+      .social-btn {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        margin-right: 10px;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+      .social-btn:hover {
+        background: var(--kopi-accent);
+        color: var(--kopi-dark);
+      }
+    </style>
+  </head>
+  <body id="page-top">
+    <!-- 1. NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="#page-top"> <i class="fa-solid fa-mug-hot me-2"></i>Kopi Senja </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">Menu <i class="fas fa-bars ms-1"></i></button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav ms-auto py-2 py-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#page-top">Home</a></li>
+            <!-- Dropdown Layanan -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="layananDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"> Layanan </a>
+              <ul class="dropdown-menu" aria-labelledby="layananDropdown">
+                <li>
+                  <a class="dropdown-item" href="#pemesanan-acara"><i class="fa-solid fa-calendar-check me-2"></i>Pemesanan Acara</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#pemesanan-online"><i class="fa-solid fa-bag-shopping me-2"></i>Pemesanan Online</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#stall-pernikahan"><i class="fa-solid fa-ring me-2"></i>Sewa Stall Pernikahan</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#daftar-menu">Daftar Menu</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 2. JUMBOTRON / HERO -->
+    <header class="masthead">
+      <div class="container">
+        <div class="masthead-subheading">Artisan Coffee & Cozy Space</div>
+        <h1 class="masthead-heading">Selamat Datang di Kopi Senja</h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 600px; color: #eae0d5">Menyajikan biji kopi pilihan nusantara yang diseduh dengan sepenuh hati untuk menemani cerita dan momen spesial Anda.</p>
+        <a class="btn btn-kopi btn-lg" href="#daftar-menu">Lihat Menu <i class="fa-solid fa-arrow-down ms-2"></i></a>
+      </div>
+    </header>
+
+    <!-- 3. TENTANG KAMI -->
+    <section class="page-section bg-white" id="tentang-kami">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-heading">Tentang Kami</h2>
+          <div class="divider"></div>
+          <p class="section-subheading">Ruang nyaman untuk bersantai, bekerja, dan menikmati kopi berkualitas.</p>
+        </div>
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 h-100" style="background: var(--kopi-cream)">
+                  <i class="fa-solid fa-utensils fa-2x mb-3" style="color: var(--kopi-accent)"></i>
+                  <h5>Dine-in & Takeaway</h5>
+                  <p class="small text-muted mb-0">Nikmati suasana kedai yang hangat secara langsung (dine-in) atau pesan praktis untuk dibawa pulang (takeaway).</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-4 rounded-4 h-100" style="background: var(--kopi-cream)">
+                  <i class="fa-solid fa-clock fa-2x mb-3" style="color: var(--kopi-accent)"></i>
+                  <h5>Jam Buka</h5>
+                  <p class="small text-muted mb-0">
+                    <strong>Senin – Jumat:</strong> 08.00 – 22.00 WIB<br />
+                    <strong>Sabtu – Minggu:</strong> 09.00 – 23.00 WIB
+                  </p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-4 rounded-4" style="background: var(--kopi-cream)">
+                  <i class="fa-solid fa-location-dot fa-2x mb-2" style="color: var(--kopi-accent)"></i>
+                  <h5>Lokasi Kedai</h5>
+                  <p class="small text-muted mb-0">Jl. Kaliurang KM 5.5 No. 42, Sleman, Yogyakarta. Tersedia area parkir luas, Wi-Fi kencang, dan colokan di setiap meja.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="rounded-4 overflow-hidden shadow">
+              <!-- Embed Google Maps -->
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.1738240507634!2d110.3753257750048!3d-7.771384692248021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a584a6eaf7cbb%3A0x294cd98559dc9c8c!2sYogyakarta!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                width="100%"
+                height="360"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DAFTAR MENU -->
+    <section class="page-section" id="daftar-menu">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-heading">Daftar Menu Favorit</h2>
+          <div class="divider"></div>
+          <p class="section-subheading">Pilihan terbaik dari 20+ menu andalan Kopi Senja.</p>
+        </div>
+        <div class="row g-4">
+          <!-- Menu 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card menu-card h-100">
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Kopi Susu Senja" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">Kopi Susu Senja</h5>
+                  <span class="price-badge">Rp22.000</span>
+                </div>
+                <p class="card-text small text-muted">Perpaduan espresso house blend, susu segar creamy, dan gula aren organik pilihan.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Menu 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card menu-card h-100">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Americano" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">Americano</h5>
+                  <span class="price-badge">Rp18.000</span>
+                </div>
+                <p class="card-text small text-muted">Double shot espresso dengan air mineral panas atau es yang segar dan bold.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Menu 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card menu-card h-100">
+              <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Matcha Latte" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">Matcha Latte</h5>
+                  <span class="price-badge">Rp25.000</span>
+                </div>
+                <p class="card-text small text-muted">Bubuk matcha asli Jepang dengan tekstur lembut dan aroma teh hijau yang menenangkan.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Menu 4 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card menu-card h-100">
+              <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Caramel Macchiato" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">Caramel Macchiato</h5>
+                  <span class="price-badge">Rp26.000</span>
+                </div>
+                <p class="card-text small text-muted">Susu steamed lembut dengan sentuhan sirup vanila, espresso, dan saus karamel.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Menu 5 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card menu-card h-100">
+              <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Signature Chocolate" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">Signature Chocolate</h5>
+                  <span class="price-badge">Rp24.000</span>
+                </div>
+                <p class="card-text small text-muted">Cokelat hitam premium yang kaya rasa, cocok disajikan hangat maupun dingin.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Menu 6 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card menu-card h-100">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Croissant Butter" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">Butter Croissant</h5>
+                  <span class="price-badge">Rp20.000</span>
+                </div>
+                <p class="card-text small text-muted">Pastry renyah berlapis mentega Prancis, teman sempurna untuk secangkir kopi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FORMULIR PEMESANAN ACARA -->
+    <section class="page-section bg-white" id="pemesanan-acara">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="form-card p-4 p-md-5" style="background: var(--kopi-cream)">
+              <div class="text-center mb-4">
+                <h2 class="section-heading">Pemesanan Acara</h2>
+                <div class="divider"></div>
+                <p class="text-muted">Pesan catering kopi, sewa tempat, atau stall untuk acara Anda secara terstruktur.</p>
+              </div>
+              <form id="formPemesananAcara">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Nama Lengkap</label>
+                    <input type="text" class="form-control" name="nama_lengkap" placeholder="Masukkan nama lengkap" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Jenis Acara</label>
+                    <select class="form-select" name="jenis_acara" required>
+                      <option value="" selected disabled>Pilih Jenis Acara...</option>
+                      <option value="Catering Kopi">Catering Kopi</option>
+                      <option value="Sewa Tempat">Sewa Tempat</option>
+                      <option value="Stall Pernikahan">Stall Pernikahan</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Tanggal Acara</label>
+                    <input type="date" class="form-control" name="tanggal_acara" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Jumlah Tamu</label>
+                    <input type="number" class="form-control" name="jumlah_tamu" min="10" placeholder="Contoh: 50" required />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-medium">Nomor WhatsApp</label>
+                    <input type="tel" class="form-control" name="nomor_whatsapp" placeholder="0812xxxxxxxx" required />
+                  </div>
+                  <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-kopi w-100" id="btnAcara">Kirim Pemesanan Acara</button>
+                    <div id="statusAcara" class="mt-3 small fw-semibold"></div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FORMULIR PEMESANAN ONLINE -->
+    <section class="page-section" id="pemesanan-online">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="form-card p-4 p-md-5">
+              <div class="text-center mb-4">
+                <h2 class="section-heading">Pemesanan Online</h2>
+                <div class="divider"></div>
+                <p class="text-muted">Pesan kopi favorit Anda sekarang tanpa perlu mengantre.</p>
+              </div>
+              <form id="formPemesananOnline">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Nama Lengkap</label>
+                    <input type="text" class="form-control" name="nama_lengkap" placeholder="Masukkan nama lengkap" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Pilihan Menu</label>
+                    <select class="form-select" name="pilihan_menu" required>
+                      <option value="" selected disabled>Pilih Menu...</option>
+                      <option value="Kopi Susu Senja">Kopi Susu Senja (Rp22.000)</option>
+                      <option value="Americano">Americano (Rp18.000)</option>
+                      <option value="Matcha Latte">Matcha Latte (Rp25.000)</option>
+                      <option value="Caramel Macchiato">Caramel Macchiato (Rp26.000)</option>
+                      <option value="Signature Chocolate">Signature Chocolate (Rp24.000)</option>
+                      <option value="Butter Croissant">Butter Croissant (Rp20.000)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Jumlah</label>
+                    <input type="number" class="form-control" name="jumlah" min="1" value="1" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-medium">Metode Pengambilan</label>
+                    <select class="form-select" name="metode_pengambilan" required>
+                      <option value="" selected disabled>Pilih Metode...</option>
+                      <option value="Ambil di Tempat">Ambil di Tempat</option>
+                      <option value="Diantar">Diantar</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-medium">Nomor WhatsApp</label>
+                    <input type="tel" class="form-control" name="nomor_whatsapp" placeholder="0812xxxxxxxx" required />
+                  </div>
+                  <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-kopi w-100" id="btnOnline">Pesan Sekarang</button>
+                    <div id="statusOnline" class="mt-3 small fw-semibold"></div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SEWA STALL PERNIKAHAN -->
+    <section class="page-section bg-white" id="stall-pernikahan">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-heading">Sewa Stall Pernikahan</h2>
+          <div class="divider"></div>
+          <p class="section-subheading">Hadirkan pengalaman coffee bar elegan di hari bahagia Anda.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <!-- Paket 1 -->
+          <div class="col-md-6 col-lg-5">
+            <div class="card package-card h-100 p-4 text-center" style="border: 1px solid #eae0d5">
+              <h4 class="mb-2">Paket Intimate Senja</h4>
+              <p class="text-muted small">Kapasitas Tamu: <strong>100 Cup / 100 Tamu</strong></p>
+              <h3 class="my-3" style="color: var(--kopi-accent-hover)">Rp 2.500.000</h3>
+              <ul class="list-unstyled small text-muted mb-4">
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>1 Set Mini Coffee Bar Estetik</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>2 Pilihan Menu Signature + Non-Kopi</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>1 Barista Profesional (4 Jam)</li>
+              </ul>
+              <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20tertarik%20dengan%20Paket%20Intimate%20Senja" target="_blank" class="btn btn-kopi mt-auto">
+                <i class="fa-brands fa-whatsapp me-2"></i>Hubungi via WhatsApp
+              </a>
+            </div>
+          </div>
+          <!-- Paket 2 -->
+          <div class="col-md-6 col-lg-5">
+            <div class="card package-card h-100 p-4 text-center" style="border: 2px solid var(--kopi-accent)">
+              <div class="badge bg-warning text-dark position-absolute top-0 end-0 m-3">Paling Populer</div>
+              <h4 class="mb-2">Paket Grand Wedding</h4>
+              <p class="text-muted small">Kapasitas Tamu: <strong>250 Cup / 250 Tamu</strong></p>
+              <h3 class="my-3" style="color: var(--kopi-accent-hover)">Rp 5.500.000</h3>
+              <ul class="list-unstyled small text-muted mb-4">
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Full Custom Coffee Stall + Dekorasi</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>4 Pilihan Menu (Kopi & Non-Kopi)</li>
+                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>2 Barista Profesional (6 Jam)</li>
+              </ul>
+              <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20tertarik%20dengan%20Paket%20Grand%20Wedding" target="_blank" class="btn btn-kopi mt-auto">
+                <i class="fa-brands fa-whatsapp me-2"></i>Hubungi via WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h4 class="text-white mb-3"><i class="fa-solid fa-mug-hot me-2" style="color: var(--kopi-accent)"></i>Kopi Senja</h4>
+            <p class="small">Menghadirkan kehangatan rasa kopi nusantara di setiap momen kebersamaan Anda.</p>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="text-white mb-3">Alamat & Kontak</h5>
+            <p class="small mb-2"><i class="fa-solid fa-location-dot me-2" style="color: var(--kopi-accent)"></i>Jl. Kaliurang KM 5.5 No. 42, Yogyakarta</p>
+            <p class="small mb-2"><i class="fa-brands fa-whatsapp me-2" style="color: var(--kopi-accent)"></i>0812-3456-7890</p>
+            <p class="small mb-0"><i class="fa-solid fa-envelope me-2" style="color: var(--kopi-accent)"></i>halo@kopisenja.id</p>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="text-white mb-3">Media Sosial</h5>
+            <div>
+              <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://tiktok.com" target="_blank" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="https://wa.me/6281234567890" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.15)" />
+        <div class="text-center small">&copy; 2026 Kopi Senja. Dibuat untuk Evaluasi Modul 4 Praktikum SIM.</div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SCRIPT INTEGRASI GOOGLE SHEETS -->
+    <script>
+      // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQdHoYBlJ7tTq3mx-ntqJZHTj73pNvo3Tuf0etorwiPU5i1EL5Q0ey_pMCWwtEpS6d3g/exec";
+
+      function handleFormSubmit(formId, sheetName, btnId, statusId) {
+        const form = document.getElementById(formId);
+        const btn = document.getElementById(btnId);
+        const status = document.getElementById(statusId);
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          btn.disabled = true;
+          const originalText = btn.innerText;
+          btn.innerText = "Mengirim data...";
+          status.className = "mt-3 small fw-semibold text-primary";
+          status.innerText = "Mohon tunggu sebentar...";
+
+          const formData = new FormData(form);
+          formData.append("sheetName", sheetName);
+
+          fetch(SCRIPT_URL, { method: "POST", body: formData })
+            .then((response) => {
+              status.className = "mt-3 small fw-semibold text-success";
+              status.innerText = "✅ Berhasil! Data pesanan Anda telah tersimpan.";
+              form.reset();
+            })
+            .catch((error) => {
+              status.className = "mt-3 small fw-semibold text-danger";
+              status.innerText = "❌ Terjadi kesalahan saat mengirim data. Coba lagi.";
+              console.error("Error!", error.message);
+            })
+            .finally(() => {
+              btn.disabled = false;
+              btn.innerText = originalText;
+            });
+        });
+      }
+
+      // Aktifkan kedua form
+      handleFormSubmit("formPemesananAcara", "Pemesanan Acara", "btnAcara", "statusAcara");
+      handleFormSubmit("formPemesananOnline", "Pemesanan Online", "btnOnline", "statusOnline");
+    </script>
+  </body>
+</html>
